@@ -1,0 +1,67 @@
+<!-- Банер -->
+<div class="banner">
+    <h1>Ласкаво просимо до каталогу мобільних телефонів!</h1>
+    <p>Тут ви можете переглядати, додавати, редагувати та видаляти телефони з вашого персонального каталогу.</p>
+  </div>
+  
+  <h2>Каталог мобільних телефонів</h2>
+  <p>Переглядайте, додавайте, редагуйте та видаляйте телефони з каталогу.</p>
+  
+  <div class="toolbar">
+    <input 
+      type="text"
+      placeholder="Пошук за брендом або моделлю..."
+      [(ngModel)]="searchQuery"
+      (input)="filterPhones()"
+      class="search-input"
+    />
+  
+    <button mat-raised-button color="primary" (click)="openAddDialog()">
+      Додати телефон
+    </button>
+  </div>
+  
+  <div *ngIf="filteredPhones.length > 0; else empty" class="phone-list">
+    <mat-card *ngFor="let phone of filteredPhones" class="phone-card">
+  
+      <div class="row">
+        <img [src]="phone.photo" class="thumb" alt="{{ phone.brand }} {{ phone.model }}">
+  
+        <div class="info">
+          <h3 (click)="openDetailsDialog(phone)" class="clickable">
+            {{ phone.brand }} {{ phone.model }}
+          </h3>
+          <p class="price">{{ phone.price | number }} грн</p>
+          <p><strong>Екран:</strong> {{ phone.screenSize }}</p>
+          <p><strong>Батарея:</strong> {{ phone.battery }}</p>
+          <p><strong>RAM / Пам'ять:</strong> {{ phone.ram }} / {{ phone.storage }}</p>
+          <p class="description">{{ phone.description }}</p>
+        </div>
+  
+        <div class="actions">
+          <button mat-icon-button color="accent" (click)="openEditDialog(phone)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deletePhone(phone)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+  
+    </mat-card>
+  </div>
+  
+  <ng-template #empty>
+    <p class="empty-text">Каталог порожній. Додайте перший телефон!</p>
+  </ng-template>
+  
+  <div class="footer-buttons">
+
+    <button mat-raised-button color="warn" (click)="logout()">Logout</button>
+  </div>
+  
+  <!-- Підвал -->
+  <footer class="footer">
+    <p>Автор: Іващенко Денис</p>
+  </footer>
+  

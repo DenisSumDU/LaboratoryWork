@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>
+    {{ data.brand }} {{ data.model }}
+  </h2>
+  
+  <mat-dialog-content>
+  
+    <img 
+      [src]="data.photo" 
+      alt="phone photo" 
+      style="width: 100%; border-radius: 8px; margin-bottom: 15px;"
+    />
+  
+    <p><strong>Ціна:</strong> {{ data.price }} грн</p>
+    <p><strong>Екран:</strong> {{ data.screenSize }}</p>
+    <p><strong>Батарея:</strong> {{ data.battery }}</p>
+    <p><strong>ОЗП:</strong> {{ data.ram }}</p>
+    <p><strong>Памʼять:</strong> {{ data.storage }}</p>
+    <p><strong>Опис:</strong> {{ data.description }}</p>
+  
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" (click)="close()">
+      Закрити
+    </button>
+  </mat-dialog-actions>
+  
